@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>星光日记本 | 小朋友成长静态博客</title>
+    <meta
+      name="description"
+      content="一个温暖的静态博客主题，帮助记录和分享小朋友的每一天。支持本地保存日记、心情筛选和关键词搜索。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo" aria-label="星光日记本">⭐︎ 星光日记本</div>
+      <nav class="site-nav" aria-label="主要导航">
+        <a href="#home">首页</a>
+        <a href="#diaries">日记</a>
+        <a href="#growth">成长记录</a>
+        <a href="#gallery">小小画廊</a>
+        <a href="#about">关于我们</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero__content">
+          <p class="hero__tag">今日心情</p>
+          <h1 class="hero__title">你好呀，小小探险家！</h1>
+          <p class="hero__subtitle" data-today-quote>
+            今天也是闪闪发光的一天，让笑容在日记里绽放。
+          </p>
+          <div class="hero__mood" aria-live="polite">
+            <span>今日星标心情：</span>
+            <strong data-today-mood>开心</strong>
+          </div>
+          <div class="hero__actions">
+            <button class="button button--primary" data-open-modal aria-controls="diary-modal">
+              写下今天的故事
+            </button>
+            <a class="button button--ghost" href="#diaries">浏览日记</a>
+          </div>
+        </div>
+        <div class="hero__illustration" aria-hidden="true">
+          <div class="hero__planet"></div>
+          <div class="hero__orbit hero__orbit--one"></div>
+          <div class="hero__orbit hero__orbit--two"></div>
+          <div class="hero__rocket"></div>
+          <div class="hero__star hero__star--one"></div>
+          <div class="hero__star hero__star--two"></div>
+          <div class="hero__star hero__star--three"></div>
+        </div>
+      </section>
+
+      <section class="quick-stats" aria-label="日记概览">
+        <div class="stats-card">
+          <p class="stats-card__label">累计故事</p>
+          <p class="stats-card__number" data-stat-total>0</p>
+          <p class="stats-card__hint">每一篇，都是成长的脚印</p>
+        </div>
+        <div class="stats-card">
+          <p class="stats-card__label">甜甜笑容</p>
+          <p class="stats-card__number" data-stat-happy>0</p>
+          <p class="stats-card__hint">开心时刻越多，星星越亮</p>
+        </div>
+        <div class="stats-card">
+          <p class="stats-card__label">坚持记录</p>
+          <p class="stats-card__number"><span data-stat-streak>0</span> 天</p>
+          <p class="stats-card__hint">最长连续记录天数</p>
+        </div>
+      </section>
+
+      <section class="diary-controls" id="diaries">
+        <h2 class="section-title">日记小宇宙</h2>
+        <p class="section-subtitle">
+          用文字和想象装满小小银河，筛选心情或搜索关键词，快速找到想重温的瞬间。
+        </p>
+        <div class="controls-grid">
+          <label class="control">
+            <span>搜索日记</span>
+            <input type="search" placeholder="输入标题、内容或标签" data-search />
+          </label>
+          <label class="control">
+            <span>筛选心情</span>
+            <select data-filter>
+              <option value="all">全部心情</option>
+              <option value="开心">开心</option>
+              <option value="兴奋">兴奋</option>
+              <option value="感动">感动</option>
+              <option value="勇敢">勇敢</option>
+              <option value="平静">平静</option>
+              <option value="有点小难过">有点小难过</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="diary-list" aria-live="polite">
+        <p class="diary-empty" hidden data-empty-message>
+          还没有符合条件的日记哦，快去写下一篇新的故事吧！
+        </p>
+        <div class="diary-grid" data-diaries></div>
+      </section>
+
+      <section class="timeline" id="growth">
+        <h2 class="section-title">成长时间线</h2>
+        <p class="section-subtitle">
+          用时间记下闪烁瞬间，小小的成就都是大大的骄傲。
+        </p>
+        <div class="timeline__items" data-timeline></div>
+      </section>
+
+      <section class="gallery" id="gallery">
+        <h2 class="section-title">小小画廊</h2>
+        <p class="section-subtitle">
+          多彩的创意角——可以放上画作、照片或一句喜欢的名言。
+        </p>
+        <div class="gallery__grid">
+          <div class="gallery__card">
+            <p class="gallery__title">彩虹滑梯</p>
+            <p class="gallery__desc">操场上最开心的瞬间，被画成七色的故事。</p>
+          </div>
+          <div class="gallery__card">
+            <p class="gallery__title">宇航员的梦</p>
+            <p class="gallery__desc">把星星贴在窗边，要和宇宙做个约定。</p>
+          </div>
+          <div class="gallery__card">
+            <p class="gallery__title">暖暖朋友圈</p>
+            <p class="gallery__desc">和好朋友一起分享的秘密，记在软软的云朵里。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about" id="about">
+        <h2 class="section-title">关于这个小世界</h2>
+        <div class="about__content">
+          <p>
+            星光日记本是一份静态博客模板，帮助爸爸妈妈或老师们记录孩子们的成长。所有数据都保存在浏览器的
+            LocalStorage 中，随时可以导出保存。
+          </p>
+          <p>
+            想要把它变成属于你们的独家记忆？只需要修改默认日记内容，换上小朋友的照片或画作，一切就搞定。
+          </p>
+          <p>
+            小提示：使用平板或手机记录日记更方便，写完之后别忘了定时导出，收藏每一段珍贵时光。
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <button class="floating-button" type="button" data-open-modal aria-haspopup="dialog" aria-controls="diary-modal">
+      写日记
+    </button>
+
+    <div class="modal" id="diary-modal" data-modal role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+      <div class="modal__backdrop" data-close-modal></div>
+      <div class="modal__content" role="document">
+        <button class="modal__close" type="button" aria-label="关闭" data-close-modal>&times;</button>
+        <h2 class="modal__title" id="modal-title">记录新的日记</h2>
+        <p class="modal__subtitle">留下今天最特别的瞬间吧～</p>
+        <form class="modal__form" data-form>
+          <label class="modal__field">
+            <span>日记日期</span>
+            <input type="date" name="date" required />
+          </label>
+          <label class="modal__field">
+            <span>心情</span>
+            <select name="mood" required>
+              <option value="">请选择心情</option>
+              <option value="开心">开心</option>
+              <option value="兴奋">兴奋</option>
+              <option value="感动">感动</option>
+              <option value="勇敢">勇敢</option>
+              <option value="平静">平静</option>
+              <option value="有点小难过">有点小难过</option>
+            </select>
+          </label>
+          <label class="modal__field">
+            <span>故事标题</span>
+            <input type="text" name="title" maxlength="40" placeholder="例如：第一次在台上表演" required />
+          </label>
+          <label class="modal__field">
+            <span>关键词/标签（逗号分隔）</span>
+            <input type="text" name="tags" placeholder="成长, 家庭, 趣事" />
+          </label>
+          <label class="modal__field">
+            <span>正文内容</span>
+            <textarea name="content" rows="6" maxlength="600" placeholder="写下今天的故事、感受或者小小愿望吧" required></textarea>
+          </label>
+          <div class="modal__actions">
+            <button class="button button--secondary" type="submit">保存日记</button>
+            <button class="button button--ghost" type="button" data-close-modal>取消</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="assets/js/main.js" defer></script>
+  </body>
+</html>

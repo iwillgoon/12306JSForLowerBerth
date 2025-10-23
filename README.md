@@ -1,27 +1,45 @@
-# 12306JSForLowerBerth
+# 星光日记本（Starlight Diary）
 
+一个温暖的静态博客主题，用来记录和分享小朋友每天的成长日记。开箱即用，支持离线保存日记、心情筛选和关键词搜索，非常适合作为亲子家庭的成长记录册或班级小朋友的共同日记墙。
 
-用于123056网站上，选择下铺的js脚本，复制下面代码，添加到浏览器的书签栏，在选择上下铺界面点击标签使用。
+## 主要特性
 
-```  js
-js代码
-javascript:(function(){var s=document.createElement('select');s.name='passenger_1_seat_detail_select';s.id='passenger_1_seat_detail_select';s.style='display:block';s.options[0]=new Option("随机","0");s.options[1]=new Option("上铺","3");s.options[2]=new Option("中铺","2");s.options[3]=new Option("下铺","1");s.onchange=function(){alert('1');setSeatDetail('1');};document.getElementById('seatType_1').after(s);})();
-``` 
+- **童趣设计**：手写体标题、柔和的配色和圆角卡片，让页面充满童真。
+- **每日心情打卡**：在首页顶部展示今日心情和一句温暖的话。
+- **日记列表**：采用时间倒序的卡片布局，支持 mood 标签、关键词搜索与标签筛选。
+- **本地存储**：所有新添加的日记都会自动保存到浏览器的 LocalStorage 中，刷新页面依然存在。
+- **成长时间线**：以时间轴的方式展示小朋友的重要时刻，增强仪式感。
+- **移动端友好**：响应式布局，手机、平板和桌面端都拥有良好体验。
 
+## 项目结构
 
-```  原html代码
-html代码
-<select name="passenger_1_seat_detail_select" style="display:block" id="passenger_1_seat_detail_select" onchange="setSeatDetail('1')">
-  <option value="0">随机</option>
-  <option value="3">上铺</option>
-  <option value="2">中铺</option>
-  <option value="1">下铺</option>
-</select>
-``` 
+```
+.
+├── assets
+│   ├── css
+│   │   └── styles.css      # 页面样式
+│   └── js
+│       └── main.js         # 逻辑脚本：渲染日记、筛选、LocalStorage
+├── index.html              # 博客首页
+└── README.md
+```
 
+## 使用方式
 
+1. 直接克隆或下载本仓库。
+2. 用浏览器打开根目录下的 `index.html`，即可离线浏览与管理日记。
+3. 点击页面右下角的「写日记」按钮，填写日期、心情、标签与正文后提交即可新增日记。
+4. 若想恢复到初始示例数据，可在浏览器控制台执行：
 
+```js
+localStorage.removeItem('kidsDiaryEntries');
+location.reload();
+```
 
+## 自定义指南
 
+- 通过编辑 `assets/css/styles.css` 可以调整主题色、字体或组件样式。
+- 想要添加更多默认日记样例，可在 `assets/js/main.js` 中的 `defaultEntries` 数组里新增对象。
+- 若要部署到静态空间（如 GitHub Pages、Vercel 等），将整个目录上传即可。
 
-
+欢迎 fork 并个性化你的专属小朋友日记本 💖
